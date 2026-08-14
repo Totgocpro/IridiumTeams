@@ -21,7 +21,7 @@ public class BlockSpreadListener<T extends Team, U extends IridiumUser<T>> imple
     public void onBlockSpread(BlockSpreadEvent event) {
         int currentTeam = iridiumTeams.getTeamManager().getTeamViaLocation(event.getSource().getLocation()).map(T::getId).orElse(0);
         Optional<T> team = iridiumTeams.getTeamManager().getTeamViaLocation(event.getBlock().getLocation());
-        if (team.map(T::getId).orElse(currentTeam) != currentTeam) {
+        if (team.map(T::getId).orElse(0) != currentTeam) {
             event.setCancelled(true);
         }
         if(team.isPresent() && event.getSource().getType() == Material.FIRE){

@@ -34,6 +34,7 @@ public class TeamManager extends com.iridium.iridiumteams.managers.TeamManager<T
     public static List<TeamMission> teamMissions;
     public static List<TeamMissionData> teamMissionData;
     public static Optional<TestTeam> teamViaLocation;
+    public static Map<Location, TestTeam> locationTeamMap;
     public static Map<String, TeamEnhancement> teamEnhancements;
     public static Map<String, TeamBank> teamBank;
     public static List<TeamReward> teamRewards;
@@ -46,6 +47,7 @@ public class TeamManager extends com.iridium.iridiumteams.managers.TeamManager<T
         teamInvites = new ArrayList<>();
         teamTrusts = new ArrayList<>();
         teamViaLocation = Optional.empty();
+        locationTeamMap = new HashMap<>();
         teamBank = new HashMap<>();
         teamEnhancements = new HashMap<>();
         teamBlocks = new ArrayList<>();
@@ -68,17 +70,20 @@ public class TeamManager extends com.iridium.iridiumteams.managers.TeamManager<T
 
     @Override
     public Optional<TestTeam> getTeamViaLocation(Location location) {
+        if (locationTeamMap.containsKey(location)) {
+            return Optional.ofNullable(locationTeamMap.get(location));
+        }
         return teamViaLocation;
     }
 
     @Override
     public Optional<TestTeam> getTeamViaLocation(Location location, TestTeam teamCache) {
-        return teamViaLocation;
+        return getTeamViaLocation(location);
     }
 
     @Override
     public Optional<TestTeam> getTeamViaLocation(Location location, Optional<TestTeam> teamCache) {
-        return teamViaLocation;
+        return getTeamViaLocation(location);
     }
 
     @Override
